@@ -1,0 +1,21 @@
+{
+  "id": "CFG-0501.001",
+  "name": "wireguard-audit",
+  "submodule_dir": "submodules/CFG-0501.001-wireguard-audit",
+  "repository": "https://github.com/Kdacones94/CFG-0501.001-wireguard-audit.git",
+  "superproject": "https://github.com/Kdacones94/Debian-Systemd-Example-Services.git",
+  "category": "Networking & DNS",
+  "action": "Configure",
+  "subsystem": "05",
+  "task": "01",
+  "variant": "001",
+  "dependencies": [
+    "wireguard-tools",
+    "iproute2",
+    "coreutils",
+    "systemd"
+  ],
+  "os": "Debian 13 (Trixie)",
+  "version": "1.0.0",
+  "safe_dry_run": true
+}

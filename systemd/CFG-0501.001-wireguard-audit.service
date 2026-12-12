@@ -1,0 +1,22 @@
+[Unit]
+Description=CFG-0501.001 Verifies WireGuard interface state and audits peer handshake recency thresholds.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+SyslogIdentifier=CFG-0501.001
+EnvironmentFile=-/etc/default/CFG-0501.001-wireguard-audit
+ExecStart=/usr/local/sbin/CFG-0501.001-wireguard-audit.sh
+User=root
+Group=root
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/etc/wireguard /var/log/CFG-0501.001 /var/lib/CFG-0501.001
+NoNewPrivileges=true
+LockPersonality=true
+RestrictRealtime=true
+
+[Install]
+WantedBy=multi-user.target
