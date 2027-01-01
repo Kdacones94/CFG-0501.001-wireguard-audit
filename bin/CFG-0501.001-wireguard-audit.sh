@@ -7,12 +7,13 @@
 # Description: Verifies WireGuard interface state and audits peer handshake recency thresholds.
 # Safe-DryRun: Yes (--dry-run supported)
 
-set -euo pipefail
+set -Eeuo pipefail
 IFS=$'\n\t'
 
 # --- Readonly Variables ---
 readonly SCRIPT_ID="CFG-0501.001"
 readonly ENV_FILE="/etc/default/CFG-0501.001-wireguard-audit"
+# shellcheck disable=SC2034 # Metadata constant retained for package inventory
 readonly REQUIRED_PACKAGES=(wireguard-tools iproute2 coreutils systemd)
 
 # --- Global Variables ---
